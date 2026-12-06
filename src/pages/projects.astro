@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../lib/projects';
+---
+<Base title="Wes Bosman | Projects" description="Code projects by Wes Bosman: games, canvas experiments and more.">
+  <Hero title="Projects" />
+  <section class="projects">
+    <p class="projects-intro">A few things I've built for fun. The code for each one is on GitHub.</p>
+    {projects.map((p) => (
+      <article class="project">
+        <a class:list={['project-shot', { letterbox: p.letterbox }]} style={p.letterbox ? `background:${p.letterbox}` : undefined} href={p.live ?? p.repo}>
+          {p.animation
+            ? <img src={p.animation} alt={p.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
+            : <Image src={p.image} alt={p.alt} widths={[480, 960]} sizes="(max-width: 760px) 100vw, 460px" />}
+        </a>
+        <div class="project-text">
+          <h2>{p.name}</h2>
+          <p>{p.description}</p>
+          <ul class="tags">{p.tech.map((t) => <li>{t}</li>)}</ul>
+          <div class="project-links">
+            {p.live && <a class="button" href={p.live}>Play it</a>}
+            <a class="button secondary" href={p.repo}><Icon name="github" size={18} /> Code</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
