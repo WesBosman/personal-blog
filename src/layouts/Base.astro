@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+
+interface Props { title: string; description?: string; }
+const { title, description = 'The art, photographs and code of Wes Bosman, a web and mobile developer from Virginia.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#3a597c" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/favicon-64.png" />
+  <link rel="preload" href="/fonts/Lato-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/RockSalt-Regular.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="name" href="/">Wesley Bosman</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span class="icon-open"><Icon name="menu" /></span>
+        <span class="icon-close"><Icon name="close" /></span>
+      </button>
+      <nav id="nav-links" class="links" aria-label="Main">
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+        <a href="/gallery" aria-current={path === '/gallery' ? 'page' : undefined}>Gallery</a>
+        <a href="https://github.com/WesBosman" class="icon-link" aria-label="GitHub"><Icon name="github" /></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>Copyright © Wesley Bosman {year}.</footer>
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
+    });
+
+    // Slide text blocks in as they scroll into view.
+    const reveal = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('shown'); reveal.unobserve(e.target); }
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+  </script>
+</body>
+</html>

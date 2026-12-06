@@ -1,9 +1,18 @@
-# personal-blog
+# wesleybosman.com
 
-A website for my personal art and code projects created with Gatsby.js
+My personal site: art, photographs and a little about me. Built with [Astro](https://astro.build)
+and hosted on Cloudflare as static files.
 
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run preview   # build, then serve it the way Cloudflare will
+npm run deploy    # build and publish to Cloudflare
 ```
-$ ssh username@ip
 
-$ ./deploy
-```
+- Pages are in `src/pages/`, shared pieces in `src/components/`, styles in `src/styles/global.css`.
+- Gallery images live in `src/images/<category>/`. Drop a new image in a folder and it shows up on
+  the next build; the caption comes from the file name (`bird-festival-winner.jpg` → "Bird Festival Winner").
+- Astro resizes every image to WebP at build time.
+
+Needs Node 22.23.4 or newer (see `.nvmrc`).

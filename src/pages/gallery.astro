@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ArtGrid from '../components/ArtGrid.astro';
+import { artIn } from '../lib/art';
+
+const sections = [
+  { id: 'acrylic', folder: 'acrylic', title: 'Acrylic', link: 'Acrylic' },
+  { id: 'charcoal', folder: 'charcoal', title: 'Charcoal', link: 'Charcoal' },
+  { id: 'other', folder: 'others', title: 'Other', link: 'Other' },
+  { id: 'pen', folder: 'pen', title: 'Pen', link: 'Pen' },
+  { id: 'stencils', folder: 'stencils', title: 'Stencils and Stickers', link: 'Stencil & Stickers' },
+  { id: 'watercolor', folder: 'watercolor', title: 'Watercolor', link: 'Watercolor' },
+];
+---
+<Base title="Wes Bosman | Gallery" description="Paintings, drawings, stencils and other art by Wes Bosman.">
+  <Hero title="Gallery" />
+  <nav class="gallery-links" aria-label="Gallery sections">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.link}</a>)}
+  </nav>
+  <div class="gallery">
+    {sections.map((s) => (
+      <section>
+        <h2 id={s.id}>{s.title}</h2>
+        <ArtGrid items={artIn(s.folder)} class="tall" />
+      </section>
+    ))}
+  </div>
+</Base>
