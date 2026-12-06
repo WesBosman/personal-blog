@@ -14,6 +14,7 @@ export type Project = {
   letterbox?: string;
   tech: string[];
   repo: string;
+  /** Where to play with it: its own site, or a demo built into this one (npm run demos). */
   live?: string;
 };
 
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     alt: 'Columns of green characters raining down a black screen',
     tech: ['JavaScript', 'Canvas', 'Vite'],
     repo: 'https://github.com/WesBosman/matrix-rain',
+    live: '/projects/matrix-rain/',
   },
   {
     name: 'Clock of Clocks',
@@ -48,5 +50,6 @@ export const projects: Project[] = [
     alt: 'Small analog clocks arranged to show the time in hours, minutes and seconds',
     tech: ['React', 'Canvas', 'Vite'],
     repo: 'https://github.com/WesBosman/clock-of-clocks',
+    live: '/projects/clock-of-clocks/',
   },
 ];

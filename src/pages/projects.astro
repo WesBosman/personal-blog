@@ -21,7 +21,7 @@ import { projects } from '../lib/projects';
           <p>{p.description}</p>
           <ul class="tags">{p.tech.map((t) => <li>{t}</li>)}</ul>
           <div class="project-links">
-            {p.live && <a class="button" href={p.live}>Play it</a>}
+            {p.live && <a class="button" href={p.live}>{p.live.startsWith('http') ? 'Play it' : 'Try it'}</a>}
             <a class="button secondary" href={p.repo}><Icon name="github" size={18} /> Code</a>
           </div>
         </div>
