@@ -1,0 +1,16 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Artwork } from '../lib/art';
+
+interface Props { items: Artwork[]; class?: string; }
+const { items, class: className } = Astro.props;
+// Each thumbnail links to a larger copy.
+const large = await Promise.all(items.map((a) => getImage({ src: a.src, width: 1600, quality: 80 })));
+---
+<div class:list={['art-grid', className]}>
+  {items.map((art, i) => (
+    <a href={large[i].src} class="art-item" title={art.alt}>
+      <Image src={art.src} alt={art.alt} widths={[300, 600]} sizes="300px" />
+    </a>
+  ))}
+</div>

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../images/avatar.jpg';
+import Icon from './Icon.astro';
+---
+<section class="about">
+  <Image src={avatar} alt="Wes Bosman" width={200} height={200} densities={[1, 2]} class="avatar" />
+  <div>
+    <h2>Wesley Bosman</h2>
+    <p>
+      I'm a Full Stack Web / Mobile Developer.
+      A surfer, skateboarder and snowboarder.<br />
+      I enjoy drinking beer and being outdoors.
+    </p>
+    <p class="emoji"><span role="img" aria-label="surfer">🏄</span> <span role="img" aria-label="snowboarder">🏂</span></p>
+    <div class="about-links">
+      <a href="mailto:bosmanwn@vcu.edu">bosmanwn[at]vcu[dot]edu</a>
+      <a href="https://github.com/WesBosman" aria-label="Wes Bosman on GitHub"><Icon name="github" size={32} /></a>
+    </div>
+  </div>
+</section>

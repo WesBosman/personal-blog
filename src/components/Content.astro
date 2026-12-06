@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { title: string; image: ImageMetadata; alt: string; reverse?: boolean; }
+const { title, image, alt, reverse = false } = Astro.props;
+---
+<section class:list={['content', { reverse }]}>
+  <div class="text reveal">
+    <h2>{title}</h2>
+    <slot />
+  </div>
+  <Image src={image} alt={alt} widths={[450, 900]} sizes="(max-width: 1024px) 100vw, 450px" />
+</section>

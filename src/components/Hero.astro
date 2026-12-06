@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import richmond from '../images/richmond.jpg';
+
+interface Props { title?: string; }
+const { title } = Astro.props;
+---
+<div class="hero">
+  <Image
+    src={richmond}
+    alt="The Richmond skyline"
+    widths={[640, 1250, 2000]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="hero-overlay"></div>
+  {title && <h1 class="hero-title">{title}</h1>}
+</div>

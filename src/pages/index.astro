@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Content from '../components/Content.astro';
+import ArtGrid from '../components/ArtGrid.astro';
+import About from '../components/About.astro';
+import { artIn } from '../lib/art';
+import inTheSurf from '../images/in-the-surf.jpg';
+import sam from '../images/sam.png';
+---
+<Base title="Wes Bosman | Home">
+  <Hero />
+  <Content title="Introductions" image={inTheSurf} alt="Wes in the surf">
+    <p>I'm Wes Bosman. I'm a Web Developer from Virginia.</p>
+    <p>The purpose of this website is to display my art as well as blog about code that I write.</p>
+  </Content>
+  <Content title="Dog Friendly" image={sam} alt="Sam the dog" reverse>
+    <p>This is my dog Sam, always up for an adventure.</p>
+  </Content>
+
+  <section class="photographs">
+    <h2>Photographs</h2>
+    <hr />
+    <ArtGrid items={artIn('photographs')} />
+  </section>
+
+  <About />
+</Base>
