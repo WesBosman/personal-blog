@@ -4,6 +4,10 @@
   "name": "wesleybosman",
   "compatibility_date": "2026-11-04",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "wesleybosman.com", "custom_domain": true },
+    { "pattern": "www.wesleybosman.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
